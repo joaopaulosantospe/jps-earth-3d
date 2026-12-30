@@ -1,0 +1,60 @@
+{
+  "$schema": "https://jpsnexo.com/schemas/jps-earth-providers.json",
+  "version": "1.0.0",
+  "defaultProvider": "esri_world_imagery",
+  "providers": [
+    {
+      "id": "esri_world_imagery",
+      "name": "ESRI World Imagery",
+      "type": "xyz",
+      "urlTemplate": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "maxZoom": 19,
+      "requiresApiKey": false,
+      "attribution": "Esri, Maxar, Earthstar Geographics, CNES/Airbus DS, GIS User Community"
+    },
+    {
+      "id": "nasa_gibs_blue_marble",
+      "name": "NASA GIBS Blue Marble Next Generation",
+      "type": "wmts_xyz",
+      "urlTemplate": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_NextGeneration/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpg",
+      "maxZoom": 8,
+      "requiresApiKey": false,
+      "attribution": "NASA EOSDIS Global Imagery Browse Services (GIBS)"
+    },
+    {
+      "id": "osm_standard",
+      "name": "OpenStreetMap Standard",
+      "type": "xyz",
+      "urlTemplate": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "maxZoom": 19,
+      "requiresApiKey": false,
+      "attribution": "© OpenStreetMap contributors (ODbL)"
+    },
+    {
+      "id": "carto_dark_matter",
+      "name": "CARTO Dark Matter",
+      "type": "xyz",
+      "urlTemplate": "https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png",
+      "maxZoom": 19,
+      "requiresApiKey": false,
+      "attribution": "© OpenStreetMap contributors, © CARTO"
+    },
+    {
+      "id": "cesium_ion_bing",
+      "name": "Cesium Ion / Bing Maps Aerial",
+      "type": "cesium_ion",
+      "assetId": 2,
+      "maxZoom": 19,
+      "requiresApiKey": true,
+      "envOrSettingKey": "cesiumIonToken",
+      "attribution": "Microsoft Bing Maps / Cesium Ion"
+    }
+  ],
+  "geocoding": {
+    "primary": "https://nominatim.openstreetmap.org/search",
+    "brazilCep": "https://viacep.com.br/ws/{cep}/json/"
+  },
+  "elevation": {
+    "primary": "https://api.opentopodata.org/v1/srtm90m"
+  }
+}

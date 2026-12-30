@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JPS EARTH 3D</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eef2f7 55%, #e2e8f2 100%);
+        font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+        color: #14161a;
+        -webkit-user-select: none;
+        cursor: default;
+      }
+      .box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 104px;
+        height: 104px;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 24px rgba(37, 99, 235, 0.35));
+        animation: float 3s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+      h1 {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        color: #2563eb;
+      }
+      p {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #7b8494;
+      }
+      .bar {
+        width: 220px;
+        height: 4px;
+        margin-top: 8px;
+        border-radius: 2px;
+        background: #dbe2ec;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        width: 40%;
+        height: 100%;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #2563eb, #38bdf8);
+        animation: load 1.2s ease-in-out infinite;
+      }
+      @keyframes load {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(280%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Splash screen estática: o Rust exibe a janela principal e fecha
+         esta janela quando o frontend emite o evento "app-ready". -->
+    <div class="box">
+      <img class="logo" src="icon.png" alt="" draggable="false" />
+      <h1>JPS EARTH 3D</h1>
+      <p>JPSNEXO Digital Solutions</p>
+      <div class="bar"><i></i></div>
+    </div>
+  </body>
+</html>

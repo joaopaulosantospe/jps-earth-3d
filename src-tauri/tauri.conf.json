@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "JPS EARTH 3D",
+  "version": "1.1.0",
+  "identifier": "com.jpsnexo.jpsearth3d",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "JPS EARTH 3D — JPSNEXO Digital Solutions",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 680,
+        "resizable": true,
+        "maximized": true,
+        "fullscreen": false,
+        "center": true,
+        "decorations": false,
+        "visible": false
+      },
+      {
+        "label": "splash",
+        "url": "splash.html",
+        "title": "JPS EARTH 3D",
+        "width": 520,
+        "height": 340,
+        "resizable": false,
+        "maximizable": false,
+        "minimizable": false,
+        "closable": false,
+        "center": true,
+        "decorations": false,
+        "visible": true,
+        "focus": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' asset: https://asset.localhost; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; connect-src 'self' ipc: http://ipc.localhost https://*.arcgisonline.com https://*.tile.openstreetmap.org https://*.basemaps.cartocdn.com https://gibs.earthdata.nasa.gov https://nominatim.openstreetmap.org https://viacep.com.br https://api.open-elevation.com https://api.opentopodata.org https://router.project-osrm.org https://*.cesium.com;"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "publisher": "JPSNEXO Digital Solutions",
+    "shortDescription": "Plataforma Desktop de Exploração Geográfica e Satélite 3D",
+    "longDescription": "JPS EARTH 3D é uma plataforma desktop profissional para Windows 11 desenvolvida pela JPSNEXO Digital Solutions para exploração geográfica 3D, visualização de imagens reais de satélite, análise de terreno, medições e gestão de dados espaciais.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": true,
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}
